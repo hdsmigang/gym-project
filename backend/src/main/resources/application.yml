@@ -1,0 +1,75 @@
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: gym-backend
+  main:
+    web-application-type: servlet
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://10.81.104.16:3306/ems?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ems
+    password: 6GY5tnLLa35AbRjK
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:mapper/**/*.xml
+
+gym:
+  jwt:
+    secret: change-me-to-a-long-random-secret-change-me-to-a-long-random-secret
+    expire-hours: 24
+  deepseek:
+    base-url: https://api.deepseek.com
+    api-key: sk-replace-with-your-key
+    model: deepseek-chat
+    timeout-seconds: 60
+  reservation:
+    max-per-slot: 30
+    ahead-days: 7
+    slots:
+      - 08:00-09:00
+      - 09:00-10:00
+      - 10:00-11:00
+      - 11:00-12:00
+      - 14:00-15:00
+      - 15:00-16:00
+      - 16:00-17:00
+      - 17:00-18:00
+      - 19:00-20:00
+      - 20:00-21:00
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  default-flat-param-object: true
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+    enable-swagger-models: true
+    enable-document-manage: true
+    enable-version: false
+
+logging:
+  level:
+    com.gym: debug
